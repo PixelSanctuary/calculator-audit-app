@@ -1,79 +1,125 @@
 <template>
-  <div class="flex justify-center items-center min-h-screen bg-gray-100">
-    <div class="w-80 bg-white rounded-2xl shadow-2xl p-6 space-y-4">
-      <!-- Display Area -->
-      <div class="space-y-2">
-        <div class="text-right text-gray-500 text-sm h-6 px-2 font-mono">{{ currentInput || '0' }}</div>
-        <div class="text-right text-3xl font-semibold px-2 h-10 font-mono" :class="{ 'text-red-500': hasError }">
-          {{ displayResult }}
-        </div>
+  <div class="flex flex-col items-center gap-4 w-full min-w-md">
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg max-w-xs w-full">
+      <div class="bg-gray-700 p-4 rounded-lg mb-4 text-right">
+        <div class="text-gray-300 text-lg mb-1 min-h-[1.5rem] break-all max-h-[4.5rem] overflow-y-auto">{{ currentInput || '0' }}</div>
+        <div class="text-white text-2xl font-bold min-h-[2rem] break-all">{{ displayResult }}</div>
       </div>
-
-      <!-- Calculator Grid -->
-      <div class="grid grid-cols-4 gap-3">
-        <!-- First Row -->
-        <button class="btn bg-red-500 hover:bg-red-600 text-white" @click="clear">C</button>
-        <button class="btn bg-gray-200 hover:bg-gray-300" @click="appendInput('(')">(</button>
-        <button class="btn bg-gray-200 hover:bg-gray-300" @click="appendInput(')')">)</button>
-        <button class="btn bg-indigo-500 hover:bg-indigo-600 text-white" @click="appendInput('÷')">÷</button>
-
-        <!-- Second Row -->
-        <button class="btn" @click="appendInput('7')">7</button>
-        <button class="btn" @click="appendInput('8')">8</button>
-        <button class="btn" @click="appendInput('9')">9</button>
-        <button class="btn bg-indigo-500 hover:bg-indigo-600 text-white" @click="appendInput('×')">×</button>
-
-        <!-- Third Row -->
-        <button class="btn" @click="appendInput('4')">4</button>
-        <button class="btn" @click="appendInput('5')">5</button>
-        <button class="btn" @click="appendInput('6')">6</button>
-        <button class="btn bg-indigo-500 hover:bg-indigo-600 text-white" @click="appendInput('-')">-</button>
-
-        <!-- Fourth Row -->
-        <button class="btn" @click="appendInput('1')">1</button>
-        <button class="btn" @click="appendInput('2')">2</button>
-        <button class="btn" @click="appendInput('3')">3</button>
-        <button class="btn bg-indigo-500 hover:bg-indigo-600 text-white" @click="appendInput('+')">+</button>
-
-        <!-- Fifth Row -->
-        <button class="btn col-span-2" @click="appendInput('0')">0</button>
-        <button class="btn" @click="appendInput('.')">.</button>
-        <button class="btn bg-indigo-500 hover:bg-indigo-600 text-white" @click="calculate">=</button>
+      
+      <div class="grid grid-cols-4 gap-2">
+        <button @click="clear" 
+          class="bg-red-600 hover:bg-red-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          C
+        </button>
+        <button @click="appendInput('(')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          (
+        </button>
+        <button @click="appendInput(')')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          )
+        </button>
+        <button @click="appendInput('÷')" 
+          class="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          ÷
+        </button>
+        
+        <button @click="appendInput('7')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          7
+        </button>
+        <button @click="appendInput('8')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          8
+        </button>
+        <button @click="appendInput('9')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          9
+        </button>
+        <button @click="appendInput('×')" 
+          class="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          ×
+        </button>
+        
+        <button @click="appendInput('4')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          4
+        </button>
+        <button @click="appendInput('5')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          5
+        </button>
+        <button @click="appendInput('6')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          6
+        </button>
+        <button @click="appendInput('-')" 
+          class="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          -
+        </button>
+        
+        <button @click="appendInput('1')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          1
+        </button>
+        <button @click="appendInput('2')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          2
+        </button>
+        <button @click="appendInput('3')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          3
+        </button>
+        <button @click="appendInput('+')" 
+          class="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          +
+        </button>
+        
+        <button @click="appendInput('0')" 
+          class="col-span-2 bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          0
+        </button>
+        <button @click="appendInput('.')"
+          class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          .
+        </button>
+        <button @click="calculate" 
+          class="bg-green-600 hover:bg-green-500 text-white p-4 rounded-lg text-xl font-semibold transition-colors duration-200 active:transform active:scale-95">
+          =
+        </button>
       </div>
     </div>
+
+    <button 
+      @click="showAuditLog = true"
+      class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+    >
+      Show Audit Log
+    </button>
+
+    <AuditLog 
+      v-if="showAuditLog"
+      :showLogs="showAuditLog"
+      @close="showAuditLog = false"
+    />
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
-import { auditApi } from '../utils/api'
+import { auditService } from '../services/auditService'
+import AuditLog from './AuditLog.vue'
 
 const currentInput = ref('')
 const result = ref('')
 const hasError = ref(false)
-const eventId = ref(1)
+const showAuditLog = ref(false)
 
 // Computed property to format the display
 const displayResult = computed(() => {
   if (hasError.value) return 'Error'
   return result.value || '0'
 })
-
-// Audit logging function
-const sendAuditEvent = async (action, value) => {
-  const auditEvent = {
-    id: eventId.value++,
-    timestamp: Date.now(),
-    action,
-    value: value.toString()
-  }
-  
-  try {
-    await auditApi.sendAuditEvent(auditEvent)
-  } catch (error) {
-    // Error is already logged in the API utility
-  }
-}
 
 // Handler for number and operator buttons
 const appendInput = async (value) => {
@@ -92,7 +138,7 @@ const appendInput = async (value) => {
   if (isOperator && lastCharIsOperator) {
     currentInput.value = currentInput.value.slice(0, -1) + value
     // Log operator replacement
-    await sendAuditEvent('operatorEntered', value)
+    await auditService.logEvent('operatorEntered', value)
     return
   }
 
@@ -104,18 +150,28 @@ const appendInput = async (value) => {
   currentInput.value += value
 
   // Log the action
-  await sendAuditEvent(
-    isOperator ? 'operatorEntered' : 'numberEntered',
-    value
-  )
+  try {
+    await auditService.logEvent(
+      isOperator ? 'operatorEntered' : 'numberEntered',
+      value
+    )
+  } catch (error) {
+    console.error('Failed to log input event:', error)
+  }
 }
 
 // Clear all state
 const clear = async () => {
+  const previousInput = currentInput.value || '0'
   currentInput.value = ''
   result.value = ''
   hasError.value = false
-  await sendAuditEvent('clearPressed', '')
+  
+  try {
+    await auditService.logEvent('clearPressed', `cleared: ${previousInput}`)
+  } catch (error) {
+    console.error('Failed to log clear event:', error)
+  }
 }
 
 // Calculate the result
@@ -146,31 +202,27 @@ const calculate = async () => {
     hasError.value = false
 
     // Log the calculation
-    await sendAuditEvent('equalsPressed', `${currentInput.value}=${result.value}`)
+    try {
+      await auditService.logEvent(
+        'equalsPressed',
+        `${currentInput.value}=${result.value}`
+      )
+    } catch (error) {
+      console.error('Failed to log calculation event:', error)
+    }
   } catch (error) {
     hasError.value = true
     result.value = ''
     // Log the error
-    await sendAuditEvent('equalsPressed', 'error')
+    try {
+      await auditService.logEvent('equalsPressed', 'error')
+    } catch (logError) {
+      console.error('Failed to log error event:', logError)
+    }
   }
 }
 </script>
 
 <style scoped>
-.btn {
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 500;
-  background-color: rgb(243 244 246);
-  transition: background-color 200ms ease-in-out, transform 200ms ease-in-out;
-}
-
-.btn:hover {
-  background-color: rgb(229 231 235);
-}
-
-.btn:active {
-  transform: scale(0.95);
-}
+/* All styling is handled by Tailwind classes in the template */
 </style>
